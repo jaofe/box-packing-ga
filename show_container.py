@@ -32,7 +32,7 @@ def show(container):
     pygame.display.set_mode(display, DOUBLEBUF | OPENGL)
 
     gluPerspective(45, display[0] / display[1], 0.1, 5000)
-    glTranslatef(-container.length / 2, -container.height / 2, -2000)
+    glTranslatef(-container.length / 2, -container.height / 2, -1000)
 
     glEnable(GL_DEPTH_TEST)
 

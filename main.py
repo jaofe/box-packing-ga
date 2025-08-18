@@ -5,8 +5,8 @@ from show_container import show
 from box_data import boxes_data
 
 #GA PARAMS
-POP_SIZE = 200
-GENERATIONS = 100
+POP_SIZE = 20
+GENERATIONS = 10
 MUT_RATE = 0.2
 TOURNAMENT_SIZE = 3
 
