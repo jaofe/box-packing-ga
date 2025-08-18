@@ -48,21 +48,14 @@ class Container:
         bl, bw, bh = box.length, box.width, box.height
         new_spaces = []
 
-        if sl - bl > 0:
-            new_spaces.append((bx + bl, by, bz, sl - bl, bw, bh))
-        if sw - bw > 0:
-            new_spaces.append((bx, by + bw, bz, bl, sw - bw, bh))
-        if sh - bh > 0:
-            new_spaces.append((bx, by, bz + bh, bl, bw, sh - bh))
+        if sl > bl:
+            new_spaces.append((bx + bl, by, bz, sl - bl, sw, sh))
 
-        if sl - bl > 0 and sw - bw > 0:
-            new_spaces.append((bx + bl, by + bw, bz, sl - bl, sw - bw, bh))
-        if sl - bl > 0 and sh - bh > 0:
-            new_spaces.append((bx + bl, by, bz + bh, sl - bl, bw, sh - bh))
-        if sw - bw > 0 and sh - bh > 0:
-            new_spaces.append((bx, by + bw, bz + bh, bl, sw - bw, sh - bh))
-        if sl - bl > 0 and sw - bw > 0 and sh - bh > 0:
-            new_spaces.append((bx + bl, by + bw, bz + bh, sl - bl, sw - bw, sh - bh))
+        if sw > bw:
+            new_spaces.append((bx, by + bw, bz, bl, sw - bw, sh))
+
+        if sh > bh:
+            new_spaces.append((bx, by, bz + bh, bl, bw, sh - bh))
 
         return new_spaces
 

@@ -5,7 +5,7 @@ from show_container import show
 from box_data import boxes_data
 
 #GA PARAMS
-POP_SIZE = 50
+POP_SIZE = 200
 GENERATIONS = 100
 MUT_RATE = 0.2
 TOURNAMENT_SIZE = 3
@@ -14,8 +14,6 @@ TOURNAMENT_SIZE = 3
 LENGTH = 600
 WIDTH = 244
 HEIGHT = 260
-
-# BOX DATA
 
 # BOX DATA
 def load_viable_boxes(boxes_data):
@@ -51,9 +49,9 @@ def create_chromosome():
     return chromosome
 
 # Inversion Mutation
-def mutate(chromosome):
-    start, end = sorted(random.sample(range(len(chromosome)), 2))
-    chromosome[start:end] = reversed(chromosome[start:end])
+def mutate(chromosome): 
+    start, end = sorted(random.sample(range(len(chromosome)), 2)) 
+    chromosome[start:end] = reversed(chromosome[start:end]) 
     return chromosome
 
 # Order Crossover
@@ -113,7 +111,6 @@ for gen in range(GENERATIONS):
     fitness_history.append(best_fitness)
 
     print(f"Generation {gen+1}: Best fitness = {best_fitness:.4f}")
-    print(f"Generation {gen+1}: Pop Size = {len(population)}")
 
 # Show final result
 best_fit, best_chromo, best_container = max(population, key=lambda ind: ind[0])
