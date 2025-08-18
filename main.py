@@ -2,7 +2,7 @@ import random
 import matplotlib.pyplot as plt
 from greed_packing import Box, Container
 from show_container import show
-from box_data import boxes_data
+import csv
 
 #GA PARAMS
 POP_SIZE = 20
@@ -16,10 +16,27 @@ WIDTH = 244
 HEIGHT = 260
 
 # BOX DATA
-def load_viable_boxes(boxes_data):
+BOXES = "box_data_old.csv"
+
+
+def load_boxes_from_csv(filename):
+    boxes_data = []
+    with open(filename, newline='') as csvfile:
+        reader = csv.DictReader(csvfile)
+        for row in reader:
+            qty = int(row["qty"])
+            w = int(row["width"])
+            l = int(row["length"])
+            h = int(row["height"])
+            boxes_data.append((qty, w, l, h))
+    return boxes_data
+
+
+def load_viable_boxes(filename):
+    all_boxes = load_boxes_from_csv(filename)
     viable_boxes = []
 
-    for qty, w, l, h in boxes_data:
+    for qty, w, l, h in all_boxes:
         container = Container(LENGTH, WIDTH, HEIGHT)
         boxes_of_type = [Box(w, l, h) for _ in range(qty)]
 
@@ -30,7 +47,7 @@ def load_viable_boxes(boxes_data):
 
     return viable_boxes
 
-boxes = load_viable_boxes(boxes_data)
+boxes = load_viable_boxes(BOXES)
 
 # GA METHODS
 
