@@ -16,7 +16,7 @@ WIDTH = 244
 HEIGHT = 260
 
 # BOX DATA
-BOXES = "box_data_old.csv"
+BOXES = "box_data.csv"
 
 
 def load_boxes_from_csv(filename):
