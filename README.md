@@ -6,7 +6,6 @@ Este projeto implementa um **Algoritmo Genético (AG)** para resolver o problema
 
 ### Representação do Cromossomo
 - Cada cromossomo é uma **permutação de índices** das caixas viáveis.
-- Exemplo: `[5, 2, 0, 1, 3, 4, ...]` representa a ordem em que as caixas serão tentadas no contêiner.
 
 ### Operadores Genéticos
 - **Seleção de parentes: tournament selection**
@@ -19,9 +18,10 @@ Este projeto implementa um **Algoritmo Genético (AG)** para resolver o problema
 
 
 ### Avaliação de Fitness
-- O fitness é calculado como:
-  
+- O fitness é calculado como:   
 
+    $f = \frac{V_{\text{ocupado}}}{V_{c}} = \frac{\sum_{i=1}^{n} (L_i \cdot W_i \cdot H_i)}{L_c \cdot W_c \cdot H_c}$
+​​
 - Ou seja, a fração do volume do contêiner preenchida pelas caixas.
 
 ### Critério de Parada
